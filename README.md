@@ -26,3 +26,7 @@ A privacy-first, grounded Tamil/English welfare scheme assistant for Tamil Nadu 
 
 ## Disclaimer
 Independent development project. Not an official government service. Do not enter sensitive personal information.
+
+## Live Demo
+- **Live App:** https://nala-ai-jhf7.onrender.com
+- **API Docs:** https://nala-ai-jhf7.onrender.com/docs
