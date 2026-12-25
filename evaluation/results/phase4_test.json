@@ -1,0 +1,75 @@
+{
+  "method": "Phase 4 offline intent-aware response selection; no live generation",
+  "split": "test",
+  "overall": {
+    "questions": 30,
+    "answerable": 24,
+    "correct_evidence_at_1": 22,
+    "answerable_top1_rate": 0.9167,
+    "refusal_classification_accuracy": 0.9667,
+    "elapsed_seconds": 0.0627,
+    "failures": [
+      {
+        "question_id": "q-in-apy-entry_age-ta",
+        "returned_ids": [],
+        "expected_ids": [
+          "in-apy-entry_age"
+        ],
+        "refused": true,
+        "expected_refusal": false
+      },
+      {
+        "question_id": "q-in-pmmvy-first_child-ta",
+        "returned_ids": [
+          "in-pmmvy-second_child"
+        ],
+        "expected_ids": [
+          "in-pmmvy-first_child"
+        ],
+        "refused": false,
+        "expected_refusal": false
+      }
+    ]
+  },
+  "by_language": {
+    "en": {
+      "questions": 15,
+      "answerable": 12,
+      "correct_evidence_at_1": 12,
+      "answerable_top1_rate": 1.0,
+      "refusal_classification_accuracy": 1.0,
+      "elapsed_seconds": 0.0178,
+      "failures": []
+    },
+    "ta": {
+      "questions": 15,
+      "answerable": 12,
+      "correct_evidence_at_1": 10,
+      "answerable_top1_rate": 0.8333,
+      "refusal_classification_accuracy": 0.9333,
+      "elapsed_seconds": 0.0151,
+      "failures": [
+        {
+          "question_id": "q-in-apy-entry_age-ta",
+          "returned_ids": [],
+          "expected_ids": [
+            "in-apy-entry_age"
+          ],
+          "refused": true,
+          "expected_refusal": false
+        },
+        {
+          "question_id": "q-in-pmmvy-first_child-ta",
+          "returned_ids": [
+            "in-pmmvy-second_child"
+          ],
+          "expected_ids": [
+            "in-pmmvy-first_child"
+          ],
+          "refused": false,
+          "expected_refusal": false
+        }
+      ]
+    }
+  }
+}

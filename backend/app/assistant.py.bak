@@ -1,0 +1,129 @@
+"""Phase 4 intent-aware retrieval and constrained grounded composition."""
+import re
+import unicodedata
+from functools import lru_cache
+
+from .dataset import load_corpus, official_url
+from .retrieval import retrieve, BLOCK, THRESHOLD
+from . import gemini
+
+ALIASES = {
+    "tn-pudhumai-penn": ["pudhumai penn","pudhumai pen","புதுமைப் பெண்"],
+    "tn-tamil-pudhalvan": ["tamil pudhalvan","tamil pudhalvan scheme","தமிழ்ப் புதல்வன்","தமிழ் புதல்வன்"],
+    "tn-breakfast": ["breakfast scheme","காலை உணவு"],
+    "tn-magalir": ["kalaignar women","magalir urimai","மகளிர் உரிமை"],
+    "tn-mtm": ["makkalai thedi maruthuvam","மக்களைத் தேடி மருத்துவம்"],
+    "in-pmkisan": ["pm kisan","pmkisan","பிஎம் கிசான்","பிஎம்கிசான்"],
+    "in-pmjay": ["pm jay","pmjay","பிஎம் ஜேஏஒய்"],
+    "in-pmay-u2": ["pmay urban","pmay u","பிஎம்ஏஒய் நகர்ப்புறம்"],
+    "in-pmuy": ["ujjwala","pmuy","உஜ்வாலா","பிஎம்யுஒய்"],
+    "in-vishwakarma": ["pm vishwakarma","விஸ்வகர்மா"],
+    "in-pmsby": ["pmsby","பிஎம்எஸ்பிஒய்"],
+    "in-pmjjby": ["pmjjby","பிஎம்ஜேஜேபிஒய்"],
+    "in-apy": ["apy","atal pension","ஏபிஒய்","அடல் ஓய்வூதியத் திட்டம்"],
+    "in-svanidhi": ["pm svanidhi","ஸ்வநிதி"],
+    "in-pmmvy": ["pmmvy","பிஎம்எம்விஒய்"],
+}
+# Descriptive first section for each named scheme (not tuned against evaluation answers).
+OVERVIEW = {"tn-pudhumai-penn":"benefit","tn-tamil-pudhalvan":"benefit","tn-breakfast":"original_scope",
+            "tn-magalir":"benefit","tn-mtm":"screening","in-pmkisan":"benefit","in-pmjay":"base_cover",
+            "in-pmay-u2":"eligibility_scope","in-pmuy":"eligibility","in-vishwakarma":"trades",
+            "in-pmsby":"coverage","in-pmjjby":"coverage","in-apy":"pension","in-svanidhi":"credit","in-pmmvy":"first_child"}
+INTRO = {"what is","what are","tell me about","explain","about","overview","describe","scheme","what is scheme",
+         "என்றால் என்ன","திட்டம் என்றால் என்ன","என்ன","திட்டம்","பற்றி கூறுங்கள்","பற்றி சொல்லுங்கள்","பற்றி"}
+PRIVATE = re.compile(r"\b(?:\d[\s-]?){9,}\b|[\w.+-]+@[\w.-]+\.[a-z]{2,}|\b(?:otp|pan number|bank account number|phone number|mobile number)\b|\b[a-z]{5}\d{4}[a-z]\b",re.I)
+
+
+def normalized(text):
+    return " ".join(re.sub(r"[^\w\u0b80-\u0bff]+"," ",unicodedata.normalize("NFKC",text).casefold()).split())
+
+
+def detect_language(question, preference="auto"):
+    return preference if preference in ("en","ta") else ("ta" if re.search(r"[\u0b80-\u0bff]",question) else "en")
+
+
+@lru_cache(maxsize=1)
+def scheme_names():
+    return {s["scheme_id"]:s for s in load_corpus()[0]}
+
+
+def identify(question):
+    q=normalized(question)
+    matches=[]
+    for sid,s in scheme_names().items():
+        names={normalized(n) for n in [s["name_en"],s["name_ta"],*ALIASES.get(sid,[])]}
+        hits=[n for n in names if n and f" {n} " in f" {q} "]
+        if hits:
+            matches.append((sid,max(hits,key=len)))
+    return matches
+
+
+def plan(question):
+    if BLOCK.search(question) or PRIVATE.search(question):
+        return [],"blocked"
+    matches=identify(question)
+    if len(matches)>1:
+        return [],"ambiguous"
+    hits=retrieve(question,30)
+    if not hits:
+        return [],"unknown"
+    if matches:
+        sid, alias=matches[0]
+        rest=normalized(question).replace(alias,"",1).strip()
+        if not rest or rest in INTRO:
+            chosen=[e for e in load_corpus()[2] if e["scheme_id"]==sid and e["section"]==OVERVIEW[sid]]
+            return chosen,"overview"
+        hits=[(score,e) for score,e in hits if e["scheme_id"]==sid]
+    if not hits or hits[0][0]<THRESHOLD:
+        return [],"unknown"
+    primary=hits[0][1]
+    # Named scheme or strong lexical evidence only; never mix unrelated schemes in generated context.
+    if not matches and hits[0][0]<0.28:
+        return [],"unknown"
+    return [e for score,e in hits if e["scheme_id"]==primary["scheme_id"] and score>=THRESHOLD][:2],"specific"
+
+
+def refusal(language):
+    return {"answer":"I cannot verify an answer from the available summaries. Please consult the official source." if language=="en" else "கிடைக்கும் சுருக்கங்களிலிருந்து சரிபார்க்கப்பட்ட பதிலை வழங்க இயலாது. அதிகாரப்பூர்வ ஆதாரத்தைப் பார்க்கவும்.",
+            "language":language,"status":"insufficient_evidence","citations":[],"evidence_ids":[],"mode":"refusal","fallback_reason":None}
+
+
+def validate_claims(result, rows, language):
+    # A deliberately strict extractive generation contract: entire source summary must survive unchanged.
+    if not isinstance(result,dict) or set(result)!={"claims"} or not isinstance(result["claims"],list) or not 1<=len(result["claims"])<=2:
+        return None
+    pool={r["evidence_id"]:r for r in rows}
+    used=[]
+    for claim in result["claims"]:
+        if not isinstance(claim,dict) or set(claim)!={"evidence_id","text"} or not isinstance(claim["evidence_id"],str) or not isinstance(claim["text"],str):
+            return None
+        row=pool.get(claim["evidence_id"])
+        if not row or row in used or claim["text"].strip()!=row["text_"+language].strip() or not official_url(row["source_url"]):
+            return None
+        used.append(row)
+    if used[0]["evidence_id"]!=rows[0]["evidence_id"]:
+        return None
+    return used
+
+
+def render(rows,language,mode,reason=None):
+    name=scheme_names()[rows[0]["scheme_id"]]["name_"+language]
+    label="Based on the available source summaries" if language=="en" else "கிடைக்கும் ஆதாரச் சுருக்கங்களின் அடிப்படையில்"
+    answer=f"{name}\n{label}:\n"+"\n\n".join(r["text_"+language] for r in rows)
+    answer+="\n\n"+("This is not a complete eligibility assessment. Check the official source for current rules." if language=="en" else "இது முழுமையான தகுதி மதிப்பீடு அல்ல. தற்போதைய விதிகளுக்கு அதிகாரப்பூர்வ ஆதாரத்தைப் பார்க்கவும்.")
+    return dict(answer=answer,language=language,status="retrieved_evidence",mode=mode,fallback_reason=reason,
+                citations=list(dict.fromkeys(r["source_url"] for r in rows)),evidence_ids=[r["evidence_id"] for r in rows])
+
+
+def answer(question,preference="auto",use_online=False):
+    language=detect_language(question,preference)
+    rows,intent=plan(question)
+    if not rows: return refusal(language)
+    if not use_online: return render(rows[:1],language,"offline")
+    context=[{"evidence_id":r["evidence_id"],"text":r["text_"+language]} for r in rows]
+    result,reason=gemini.generate(question,language,context,rows[0]["evidence_id"])
+    chosen=validate_claims(result,rows,language)
+    if chosen:
+        gemini.mark_verified()
+        return render(chosen,language,"gemini_grounded")
+    return render(rows[:1],language,"offline_fallback",reason if reason!="ok" else "invalid_or_unsupported_output")

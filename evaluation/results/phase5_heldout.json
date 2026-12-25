@@ -1,0 +1,52 @@
+{
+  "phase": 5,
+  "split": "heldout",
+  "dense_optional_runtime": {
+    "status": "pending_optional_dependency",
+    "note": "Dense retrieval is optional and remains unexecuted until fastembed/onnxruntime/numpy are installed and enabled."
+  },
+  "retrieval_variants": {
+    "baseline": {
+      "mode": "baseline",
+      "answerable_questions": 5,
+      "recall_at_1": 0.8,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.8,
+      "elapsed_seconds": 0.0336
+    },
+    "sparse": {
+      "mode": "sparse",
+      "answerable_questions": 5,
+      "recall_at_1": 0.8,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.8,
+      "elapsed_seconds": 0.0051
+    },
+    "rrf": {
+      "mode": "rrf",
+      "answerable_questions": 5,
+      "recall_at_1": 0.8,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.8,
+      "elapsed_seconds": 0.0052
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "answerable_questions": 5,
+      "recall_at_1": 0.8,
+      "recall_at_3": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.8,
+      "elapsed_seconds": 0.0467
+    }
+  },
+  "offline_assistant_summary": {
+    "total_questions": 8,
+    "answerable_top1_rate": 0.8,
+    "refusal_classification_accuracy": 1.0,
+    "elapsed_seconds": 0.05
+  }
+}

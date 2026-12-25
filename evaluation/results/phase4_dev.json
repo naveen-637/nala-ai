@@ -1,0 +1,53 @@
+{
+  "method": "Phase 4 offline intent-aware response selection; no live generation",
+  "split": "dev",
+  "overall": {
+    "questions": 20,
+    "answerable": 16,
+    "correct_evidence_at_1": 15,
+    "answerable_top1_rate": 0.9375,
+    "refusal_classification_accuracy": 0.95,
+    "elapsed_seconds": 0.0501,
+    "failures": [
+      {
+        "question_id": "q-in-pmsby-coverage-en",
+        "returned_ids": [],
+        "expected_ids": [
+          "in-pmsby-coverage"
+        ],
+        "refused": true,
+        "expected_refusal": false
+      }
+    ]
+  },
+  "by_language": {
+    "en": {
+      "questions": 10,
+      "answerable": 8,
+      "correct_evidence_at_1": 7,
+      "answerable_top1_rate": 0.875,
+      "refusal_classification_accuracy": 0.9,
+      "elapsed_seconds": 0.0093,
+      "failures": [
+        {
+          "question_id": "q-in-pmsby-coverage-en",
+          "returned_ids": [],
+          "expected_ids": [
+            "in-pmsby-coverage"
+          ],
+          "refused": true,
+          "expected_refusal": false
+        }
+      ]
+    },
+    "ta": {
+      "questions": 10,
+      "answerable": 8,
+      "correct_evidence_at_1": 8,
+      "answerable_top1_rate": 1.0,
+      "refusal_classification_accuracy": 1.0,
+      "elapsed_seconds": 0.0143,
+      "failures": []
+    }
+  }
+}

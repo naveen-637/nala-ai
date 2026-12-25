@@ -1,0 +1,197 @@
+[
+  {
+    "scheme_id": "tn-pudhumai-penn",
+    "name_en": "Pudhumai Penn",
+    "name_ta": "புதுமைப் பெண்",
+    "category": "education",
+    "scope": "state",
+    "source_ids": [
+      "src-tn-pudhumai-penn"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "tn-tamil-pudhalvan",
+    "name_en": "Tamil Pudhalvan",
+    "name_ta": "தமிழ்ப் புதல்வன்",
+    "category": "education",
+    "scope": "state",
+    "source_ids": [
+      "src-tn-tamil-pudhalvan"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "tn-breakfast",
+    "name_en": "Chief Minister's Breakfast Scheme",
+    "name_ta": "முதலமைச்சரின் காலை உணவுத் திட்டம்",
+    "category": "education",
+    "scope": "state",
+    "source_ids": [
+      "src-tn-breakfast"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "tn-magalir",
+    "name_en": "Kalaignar Magalir Urimai Thittam",
+    "name_ta": "கலைஞர் மகளிர் உரிமைத் திட்டம்",
+    "category": "women_welfare",
+    "scope": "state",
+    "source_ids": [
+      "src-tn-magalir"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "tn-mtm",
+    "name_en": "Makkalai Thedi Maruthuvam",
+    "name_ta": "மக்களைத் தேடி மருத்துவம்",
+    "category": "health",
+    "scope": "state",
+    "source_ids": [
+      "src-tn-mtm"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmkisan",
+    "name_en": "PM-KISAN",
+    "name_ta": "பிரதமர் கிசான் சம்மான் நிதி",
+    "category": "agriculture",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmkisan"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmjay",
+    "name_en": "Ayushman Bharat PM-JAY",
+    "name_ta": "ஆயுஷ்மான் பாரத் பிரதமர் ஜன ஆரோக்கிய யோஜனா",
+    "category": "health",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmjay"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmay-u2",
+    "name_en": "PMAY Urban 2.0",
+    "name_ta": "பிரதமர் நகர்ப்புற வீட்டு வசதித் திட்டம் 2.0",
+    "category": "housing",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmay-u2"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmuy",
+    "name_en": "Pradhan Mantri Ujjwala Yojana",
+    "name_ta": "பிரதமர் உஜ்வாலா யோஜனா",
+    "category": "household_energy",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmuy"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-vishwakarma",
+    "name_en": "PM Vishwakarma",
+    "name_ta": "பிரதமர் விஸ்வகர்மா",
+    "category": "livelihood",
+    "scope": "central",
+    "source_ids": [
+      "src-in-vishwakarma"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmsby",
+    "name_en": "Pradhan Mantri Suraksha Bima Yojana",
+    "name_ta": "பிரதமர் சுரக்ஷா பீமா யோஜனா",
+    "category": "social_security",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmsby"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmjjby",
+    "name_en": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "name_ta": "பிரதமர் ஜீவன் ஜோதி பீமா யோஜனா",
+    "category": "social_security",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmjjby"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-apy",
+    "name_en": "Atal Pension Yojana",
+    "name_ta": "அடல் ஓய்வூதியத் திட்டம்",
+    "category": "social_security",
+    "scope": "central",
+    "source_ids": [
+      "src-in-apy"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-svanidhi",
+    "name_en": "PM SVANidhi",
+    "name_ta": "பிரதமர் ஸ்வநிதி",
+    "category": "livelihood",
+    "scope": "central",
+    "source_ids": [
+      "src-in-svanidhi"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  },
+  {
+    "scheme_id": "in-pmmvy",
+    "name_en": "Pradhan Mantri Matru Vandana Yojana",
+    "name_ta": "பிரதமர் மாத்ரு வந்தனா யோஜனா",
+    "category": "women_welfare",
+    "scope": "central",
+    "source_ids": [
+      "src-in-pmmvy"
+    ],
+    "eligibility_status": "partial_information_only",
+    "application_status": "not_verified",
+    "verified_on": "2026-12-24"
+  }
+]

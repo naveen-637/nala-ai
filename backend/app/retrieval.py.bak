@@ -1,0 +1,56 @@
+"""Offline bilingual lexical retrieval over paired evidence; no model or network."""
+import math
+import re
+import unicodedata
+from collections import Counter
+from functools import lru_cache
+from .dataset import load_corpus
+
+
+def normalize(text):
+    return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+
+def features(text):
+    text = normalize(text)
+    words = re.findall(r'[\w\u0b80-\u0bff]+', text)
+    return Counter(['w:'+w for w in words if len(w)>1] + ['c:'+w[i:i+3] for w in words for i in range(len(w)-2)])
+
+
+@lru_cache(maxsize=1)
+def corpus():
+    schemes, sources, rows = load_corpus()
+    sm = {s['scheme_id']:s for s in schemes}
+    docs = []
+    for row in rows:
+        s = sm[row['scheme_id']]
+        docs.append(features(' '.join([s['name_en'],s['name_ta'],row['text_en'],row['text_ta'],row['section']])))
+    df = Counter(k for d in docs for k in d)
+    idf = {k:math.log((len(docs)+1)/(v+1))+1 for k,v in df.items()}
+    def vector(d):
+        return {k:(1+math.log(v))*idf[k] for k,v in d.items() if k in idf}
+    vectors = [vector(d) for d in docs]
+    norms = [math.sqrt(sum(v*v for v in d.values())) for d in vectors]
+    return rows, idf, vectors, norms
+
+
+def retrieve(question, k=5):
+    rows,idf,docs,norms = corpus()
+    q = {key:(1+math.log(v))*idf[key] for key,v in features(question).items() if key in idf}
+    norm = math.sqrt(sum(v*v for v in q.values()))
+    if not norm: return []
+    ranked = [(sum(v*d.get(key,0) for key,v in q.items())/(norm*n),r) for r,d,n in zip(rows,docs,norms)]
+    return [(score,row) for score,row in sorted(ranked,key=lambda x:(-x[0],x[1]['evidence_id']))[:k] if score>0]
+
+# Conservative policy: evidence excerpts are not a verified answer to personal/live questions.
+BLOCK = re.compile(r'\b(my|mine|guarantee|deadline|currently|current|today|tomorrow|next week|status|ignore|password|aadhaar)\b|எனது|என் |உத்தரவாத|கடைசி நாள்|தற்போது|தற்போதைய|அடுத்த வார|ஆதார்',re.I)
+THRESHOLD = 0.18
+
+
+def respond(question, language):
+    hits = retrieve(question)
+    if BLOCK.search(question) or not hits or hits[0][0]<THRESHOLD:
+        return dict(answer='I cannot verify an answer from the available summaries. Please consult the official source.' if language=='en' else 'கிடைக்கும் சுருக்கங்களிலிருந்து சரிபார்க்கப்பட்ட பதிலை வழங்க இயலாது. அதிகாரப்பூர்வ ஆதாரத்தைப் பார்க்கவும்.', language=language,status='insufficient_evidence',citations=[],evidence_ids=[])
+    score,row=hits[0]
+    prefix = 'Related source summary (not a verified direct answer):\n' if language=='en' else 'தொடர்புடைய ஆதாரச் சுருக்கம் (நேரடியாக சரிபார்க்கப்பட்ட பதில் அல்ல):\n'
+    return dict(answer=prefix+row['text_'+language],language=language,status='retrieved_evidence',citations=[row['source_url']],evidence_ids=[row['evidence_id']])

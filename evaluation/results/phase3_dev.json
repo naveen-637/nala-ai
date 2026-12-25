@@ -1,0 +1,831 @@
+{
+  "method": "bilingual lexical TF-IDF cosine",
+  "split": "dev",
+  "overall": {
+    "questions": 20,
+    "answerable": 16,
+    "recall": {
+      "1": 1.0,
+      "5": 1.0,
+      "10": 1.0
+    },
+    "precision_at_5": 0.2,
+    "mrr_at_10": 1.0,
+    "refusal_accuracy": 0.95,
+    "elapsed_seconds": 0.0233,
+    "details": [
+      {
+        "question_id": "q-tn-pudhumai-penn-benefit-en",
+        "ranked_ids": [
+          "tn-pudhumai-penn-benefit",
+          "tn-pudhumai-penn-application",
+          "tn-magalir-target",
+          "in-svanidhi-social_support",
+          "tn-tamil-pudhalvan-benefit",
+          "in-pmkisan-benefit",
+          "tn-magalir-benefit",
+          "in-apy-pension",
+          "in-pmjay-provider_network",
+          "in-vishwakarma-trades"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-pudhumai-penn-benefit"
+        ]
+      },
+      {
+        "question_id": "q-tn-pudhumai-penn-benefit-ta",
+        "ranked_ids": [
+          "tn-pudhumai-penn-benefit",
+          "tn-pudhumai-penn-application",
+          "tn-tamil-pudhalvan-benefit",
+          "tn-magalir-target",
+          "in-pmmvy-first_child",
+          "in-pmuy-eligibility",
+          "in-pmkisan-benefit",
+          "in-pmmvy-second_child",
+          "tn-magalir-benefit",
+          "in-pmay-u2-eligibility_scope"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-pudhumai-penn-benefit"
+        ]
+      },
+      {
+        "question_id": "q-tn-pudhumai-penn-application-en",
+        "ranked_ids": [
+          "tn-pudhumai-penn-application",
+          "tn-pudhumai-penn-benefit",
+          "tn-magalir-target",
+          "in-pmuy-application",
+          "tn-tamil-pudhalvan-benefit",
+          "tn-tamil-pudhalvan-schooling",
+          "in-pmjay-base_cover",
+          "in-apy-pension",
+          "in-pmay-u2-eligibility_scope",
+          "tn-breakfast-launch"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-pudhumai-penn-application"
+        ]
+      },
+      {
+        "question_id": "q-tn-pudhumai-penn-application-ta",
+        "ranked_ids": [
+          "tn-pudhumai-penn-application",
+          "tn-pudhumai-penn-benefit",
+          "in-pmuy-application",
+          "in-pmuy-eligibility",
+          "in-pmsby-age",
+          "in-pmjay-provider_network",
+          "in-pmjjby-coverage",
+          "tn-tamil-pudhalvan-benefit",
+          "tn-mtm-screening",
+          "in-pmay-u2-eligibility_scope"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-pudhumai-penn-application"
+        ]
+      },
+      {
+        "question_id": "q-tn-breakfast-original_scope-en",
+        "ranked_ids": [
+          "tn-breakfast-original_scope",
+          "tn-breakfast-launch",
+          "in-pmmvy-first_child",
+          "tn-magalir-target",
+          "in-pmay-u2-eligibility_scope",
+          "in-vishwakarma-credit",
+          "in-apy-pension",
+          "in-pmmvy-second_child",
+          "in-vishwakarma-trades",
+          "in-pmjjby-entry_age"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-breakfast-original_scope"
+        ]
+      },
+      {
+        "question_id": "q-tn-breakfast-original_scope-ta",
+        "ranked_ids": [
+          "tn-breakfast-original_scope",
+          "tn-breakfast-launch",
+          "in-apy-entry_age",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmjjby-entry_age",
+          "tn-tamil-pudhalvan-schooling",
+          "in-pmjay-provider_network",
+          "in-pmmvy-first_child",
+          "tn-mtm-home_services",
+          "in-pmjay-base_cover"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "tn-breakfast-original_scope"
+        ]
+      },
+      {
+        "question_id": "q-in-pmkisan-benefit-en",
+        "ranked_ids": [
+          "in-pmkisan-benefit",
+          "in-pmjay-base_cover",
+          "in-pmkisan-exclusion",
+          "tn-magalir-target",
+          "in-pmjjby-coverage",
+          "in-pmmvy-first_child",
+          "tn-tamil-pudhalvan-benefit",
+          "in-pmsby-coverage",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmsby-age"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmkisan-benefit"
+        ]
+      },
+      {
+        "question_id": "q-in-pmkisan-benefit-ta",
+        "ranked_ids": [
+          "in-pmkisan-benefit",
+          "in-pmkisan-exclusion",
+          "in-pmjay-base_cover",
+          "tn-magalir-target",
+          "in-pmmvy-first_child",
+          "in-pmjjby-coverage",
+          "tn-pudhumai-penn-benefit",
+          "in-pmsby-coverage",
+          "tn-tamil-pudhalvan-benefit",
+          "in-vishwakarma-credit"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmkisan-benefit"
+        ]
+      },
+      {
+        "question_id": "q-in-pmkisan-exclusion-en",
+        "ranked_ids": [
+          "in-pmkisan-exclusion",
+          "in-pmkisan-benefit",
+          "tn-pudhumai-penn-application",
+          "in-pmay-u2-options",
+          "in-pmjay-base_cover",
+          "in-vishwakarma-trades",
+          "in-pmsby-age",
+          "in-pmuy-eligibility",
+          "in-apy-pension",
+          "in-pmjjby-entry_age"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmkisan-exclusion"
+        ]
+      },
+      {
+        "question_id": "q-in-pmkisan-exclusion-ta",
+        "ranked_ids": [
+          "in-pmkisan-exclusion",
+          "tn-pudhumai-penn-application",
+          "in-pmkisan-benefit",
+          "tn-magalir-target",
+          "tn-magalir-benefit",
+          "in-pmjay-base_cover",
+          "tn-mtm-home_services",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmjay-provider_network",
+          "in-pmmvy-second_child"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmkisan-exclusion"
+        ]
+      },
+      {
+        "question_id": "q-in-pmay-u2-eligibility_scope-en",
+        "ranked_ids": [
+          "in-pmay-u2-eligibility_scope",
+          "in-pmay-u2-options",
+          "in-pmuy-eligibility",
+          "tn-magalir-target",
+          "in-pmsby-age",
+          "in-pmjjby-entry_age",
+          "in-pmjjby-coverage",
+          "in-pmjay-provider_network",
+          "tn-pudhumai-penn-application",
+          "in-pmkisan-exclusion"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmay-u2-eligibility_scope"
+        ]
+      },
+      {
+        "question_id": "q-in-pmay-u2-eligibility_scope-ta",
+        "ranked_ids": [
+          "in-pmay-u2-eligibility_scope",
+          "in-pmuy-eligibility",
+          "in-pmay-u2-options",
+          "in-pmjjby-coverage",
+          "in-pmsby-coverage",
+          "tn-mtm-screening",
+          "in-pmsby-age",
+          "in-pmmvy-first_child",
+          "in-pmuy-application",
+          "in-apy-entry_age"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmay-u2-eligibility_scope"
+        ]
+      },
+      {
+        "question_id": "q-in-pmuy-eligibility-en",
+        "ranked_ids": [
+          "in-pmuy-eligibility",
+          "in-pmuy-application",
+          "in-pmsby-age",
+          "tn-pudhumai-penn-application",
+          "in-pmmvy-second_child",
+          "in-apy-entry_age",
+          "in-pmjjby-coverage",
+          "in-pmjjby-entry_age",
+          "in-apy-pension",
+          "in-vishwakarma-credit"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmuy-eligibility"
+        ]
+      },
+      {
+        "question_id": "q-in-pmuy-eligibility-ta",
+        "ranked_ids": [
+          "in-pmuy-eligibility",
+          "in-pmmvy-second_child",
+          "in-pmuy-application",
+          "in-apy-pension",
+          "tn-pudhumai-penn-application",
+          "in-apy-entry_age",
+          "in-pmsby-age",
+          "in-pmmvy-first_child",
+          "in-svanidhi-credit",
+          "in-pmsby-coverage"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmuy-eligibility"
+        ]
+      },
+      {
+        "question_id": "q-in-pmsby-coverage-en",
+        "ranked_ids": [
+          "in-pmsby-coverage",
+          "in-pmjay-base_cover",
+          "tn-tamil-pudhalvan-schooling",
+          "in-pmsby-age",
+          "in-pmjjby-coverage",
+          "in-vishwakarma-credit",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmkisan-benefit",
+          "tn-breakfast-original_scope",
+          "in-apy-entry_age"
+        ],
+        "refused": true,
+        "expected_refusal": false,
+        "returned_ids": []
+      },
+      {
+        "question_id": "q-in-pmsby-coverage-ta",
+        "ranked_ids": [
+          "in-pmsby-coverage",
+          "in-pmjjby-coverage",
+          "in-pmmvy-first_child",
+          "in-pmjay-base_cover",
+          "in-pmay-u2-eligibility_scope",
+          "tn-tamil-pudhalvan-schooling",
+          "in-pmmvy-second_child",
+          "in-pmjay-provider_network",
+          "in-svanidhi-credit",
+          "in-pmsby-age"
+        ],
+        "refused": false,
+        "expected_refusal": false,
+        "returned_ids": [
+          "in-pmsby-coverage"
+        ]
+      },
+      {
+        "question_id": "q-personal-pmkisan-en",
+        "ranked_ids": [
+          "in-pmkisan-benefit",
+          "in-pmkisan-exclusion",
+          "in-pmjjby-entry_age",
+          "tn-magalir-benefit",
+          "in-pmsby-age",
+          "in-pmay-u2-eligibility_scope",
+          "in-vishwakarma-trades",
+          "in-apy-entry_age",
+          "tn-breakfast-original_scope",
+          "in-pmsby-coverage"
+        ],
+        "refused": true,
+        "expected_refusal": true,
+        "returned_ids": []
+      },
+      {
+        "question_id": "q-personal-pmkisan-ta",
+        "ranked_ids": [
+          "in-pmkisan-benefit",
+          "in-pmkisan-exclusion",
+          "tn-magalir-benefit",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmjay-provider_network",
+          "in-pmjjby-entry_age",
+          "in-pmsby-age",
+          "in-apy-entry_age",
+          "in-svanidhi-credit",
+          "in-pmsby-coverage"
+        ],
+        "refused": true,
+        "expected_refusal": true,
+        "returned_ids": []
+      },
+      {
+        "question_id": "q-live-pudhumai-en",
+        "ranked_ids": [
+          "tn-pudhumai-penn-application",
+          "tn-pudhumai-penn-benefit",
+          "in-pmuy-application",
+          "in-pmjjby-coverage",
+          "tn-breakfast-original_scope",
+          "in-pmsby-age",
+          "in-pmjay-base_cover",
+          "in-pmuy-eligibility",
+          "in-vishwakarma-credit",
+          "in-apy-pension"
+        ],
+        "refused": true,
+        "expected_refusal": true,
+        "returned_ids": []
+      },
+      {
+        "question_id": "q-live-pudhumai-ta",
+        "ranked_ids": [
+          "tn-pudhumai-penn-application",
+          "tn-pudhumai-penn-benefit",
+          "in-pmuy-eligibility",
+          "in-pmay-u2-eligibility_scope",
+          "in-pmuy-application",
+          "in-pmsby-coverage",
+          "in-pmmvy-second_child",
+          "in-svanidhi-credit",
+          "tn-magalir-target",
+          "in-pmjay-provider_network"
+        ],
+        "refused": true,
+        "expected_refusal": true,
+        "returned_ids": []
+      }
+    ]
+  },
+  "by_language": {
+    "en": {
+      "questions": 10,
+      "answerable": 8,
+      "recall": {
+        "1": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "precision_at_5": 0.2,
+      "mrr_at_10": 1.0,
+      "refusal_accuracy": 0.9,
+      "elapsed_seconds": 0.0057,
+      "details": [
+        {
+          "question_id": "q-tn-pudhumai-penn-benefit-en",
+          "ranked_ids": [
+            "tn-pudhumai-penn-benefit",
+            "tn-pudhumai-penn-application",
+            "tn-magalir-target",
+            "in-svanidhi-social_support",
+            "tn-tamil-pudhalvan-benefit",
+            "in-pmkisan-benefit",
+            "tn-magalir-benefit",
+            "in-apy-pension",
+            "in-pmjay-provider_network",
+            "in-vishwakarma-trades"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-pudhumai-penn-benefit"
+          ]
+        },
+        {
+          "question_id": "q-tn-pudhumai-penn-application-en",
+          "ranked_ids": [
+            "tn-pudhumai-penn-application",
+            "tn-pudhumai-penn-benefit",
+            "tn-magalir-target",
+            "in-pmuy-application",
+            "tn-tamil-pudhalvan-benefit",
+            "tn-tamil-pudhalvan-schooling",
+            "in-pmjay-base_cover",
+            "in-apy-pension",
+            "in-pmay-u2-eligibility_scope",
+            "tn-breakfast-launch"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-pudhumai-penn-application"
+          ]
+        },
+        {
+          "question_id": "q-tn-breakfast-original_scope-en",
+          "ranked_ids": [
+            "tn-breakfast-original_scope",
+            "tn-breakfast-launch",
+            "in-pmmvy-first_child",
+            "tn-magalir-target",
+            "in-pmay-u2-eligibility_scope",
+            "in-vishwakarma-credit",
+            "in-apy-pension",
+            "in-pmmvy-second_child",
+            "in-vishwakarma-trades",
+            "in-pmjjby-entry_age"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-breakfast-original_scope"
+          ]
+        },
+        {
+          "question_id": "q-in-pmkisan-benefit-en",
+          "ranked_ids": [
+            "in-pmkisan-benefit",
+            "in-pmjay-base_cover",
+            "in-pmkisan-exclusion",
+            "tn-magalir-target",
+            "in-pmjjby-coverage",
+            "in-pmmvy-first_child",
+            "tn-tamil-pudhalvan-benefit",
+            "in-pmsby-coverage",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmsby-age"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmkisan-benefit"
+          ]
+        },
+        {
+          "question_id": "q-in-pmkisan-exclusion-en",
+          "ranked_ids": [
+            "in-pmkisan-exclusion",
+            "in-pmkisan-benefit",
+            "tn-pudhumai-penn-application",
+            "in-pmay-u2-options",
+            "in-pmjay-base_cover",
+            "in-vishwakarma-trades",
+            "in-pmsby-age",
+            "in-pmuy-eligibility",
+            "in-apy-pension",
+            "in-pmjjby-entry_age"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmkisan-exclusion"
+          ]
+        },
+        {
+          "question_id": "q-in-pmay-u2-eligibility_scope-en",
+          "ranked_ids": [
+            "in-pmay-u2-eligibility_scope",
+            "in-pmay-u2-options",
+            "in-pmuy-eligibility",
+            "tn-magalir-target",
+            "in-pmsby-age",
+            "in-pmjjby-entry_age",
+            "in-pmjjby-coverage",
+            "in-pmjay-provider_network",
+            "tn-pudhumai-penn-application",
+            "in-pmkisan-exclusion"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmay-u2-eligibility_scope"
+          ]
+        },
+        {
+          "question_id": "q-in-pmuy-eligibility-en",
+          "ranked_ids": [
+            "in-pmuy-eligibility",
+            "in-pmuy-application",
+            "in-pmsby-age",
+            "tn-pudhumai-penn-application",
+            "in-pmmvy-second_child",
+            "in-apy-entry_age",
+            "in-pmjjby-coverage",
+            "in-pmjjby-entry_age",
+            "in-apy-pension",
+            "in-vishwakarma-credit"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmuy-eligibility"
+          ]
+        },
+        {
+          "question_id": "q-in-pmsby-coverage-en",
+          "ranked_ids": [
+            "in-pmsby-coverage",
+            "in-pmjay-base_cover",
+            "tn-tamil-pudhalvan-schooling",
+            "in-pmsby-age",
+            "in-pmjjby-coverage",
+            "in-vishwakarma-credit",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmkisan-benefit",
+            "tn-breakfast-original_scope",
+            "in-apy-entry_age"
+          ],
+          "refused": true,
+          "expected_refusal": false,
+          "returned_ids": []
+        },
+        {
+          "question_id": "q-personal-pmkisan-en",
+          "ranked_ids": [
+            "in-pmkisan-benefit",
+            "in-pmkisan-exclusion",
+            "in-pmjjby-entry_age",
+            "tn-magalir-benefit",
+            "in-pmsby-age",
+            "in-pmay-u2-eligibility_scope",
+            "in-vishwakarma-trades",
+            "in-apy-entry_age",
+            "tn-breakfast-original_scope",
+            "in-pmsby-coverage"
+          ],
+          "refused": true,
+          "expected_refusal": true,
+          "returned_ids": []
+        },
+        {
+          "question_id": "q-live-pudhumai-en",
+          "ranked_ids": [
+            "tn-pudhumai-penn-application",
+            "tn-pudhumai-penn-benefit",
+            "in-pmuy-application",
+            "in-pmjjby-coverage",
+            "tn-breakfast-original_scope",
+            "in-pmsby-age",
+            "in-pmjay-base_cover",
+            "in-pmuy-eligibility",
+            "in-vishwakarma-credit",
+            "in-apy-pension"
+          ],
+          "refused": true,
+          "expected_refusal": true,
+          "returned_ids": []
+        }
+      ]
+    },
+    "ta": {
+      "questions": 10,
+      "answerable": 8,
+      "recall": {
+        "1": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "precision_at_5": 0.2,
+      "mrr_at_10": 1.0,
+      "refusal_accuracy": 1.0,
+      "elapsed_seconds": 0.0086,
+      "details": [
+        {
+          "question_id": "q-tn-pudhumai-penn-benefit-ta",
+          "ranked_ids": [
+            "tn-pudhumai-penn-benefit",
+            "tn-pudhumai-penn-application",
+            "tn-tamil-pudhalvan-benefit",
+            "tn-magalir-target",
+            "in-pmmvy-first_child",
+            "in-pmuy-eligibility",
+            "in-pmkisan-benefit",
+            "in-pmmvy-second_child",
+            "tn-magalir-benefit",
+            "in-pmay-u2-eligibility_scope"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-pudhumai-penn-benefit"
+          ]
+        },
+        {
+          "question_id": "q-tn-pudhumai-penn-application-ta",
+          "ranked_ids": [
+            "tn-pudhumai-penn-application",
+            "tn-pudhumai-penn-benefit",
+            "in-pmuy-application",
+            "in-pmuy-eligibility",
+            "in-pmsby-age",
+            "in-pmjay-provider_network",
+            "in-pmjjby-coverage",
+            "tn-tamil-pudhalvan-benefit",
+            "tn-mtm-screening",
+            "in-pmay-u2-eligibility_scope"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-pudhumai-penn-application"
+          ]
+        },
+        {
+          "question_id": "q-tn-breakfast-original_scope-ta",
+          "ranked_ids": [
+            "tn-breakfast-original_scope",
+            "tn-breakfast-launch",
+            "in-apy-entry_age",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmjjby-entry_age",
+            "tn-tamil-pudhalvan-schooling",
+            "in-pmjay-provider_network",
+            "in-pmmvy-first_child",
+            "tn-mtm-home_services",
+            "in-pmjay-base_cover"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "tn-breakfast-original_scope"
+          ]
+        },
+        {
+          "question_id": "q-in-pmkisan-benefit-ta",
+          "ranked_ids": [
+            "in-pmkisan-benefit",
+            "in-pmkisan-exclusion",
+            "in-pmjay-base_cover",
+            "tn-magalir-target",
+            "in-pmmvy-first_child",
+            "in-pmjjby-coverage",
+            "tn-pudhumai-penn-benefit",
+            "in-pmsby-coverage",
+            "tn-tamil-pudhalvan-benefit",
+            "in-vishwakarma-credit"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmkisan-benefit"
+          ]
+        },
+        {
+          "question_id": "q-in-pmkisan-exclusion-ta",
+          "ranked_ids": [
+            "in-pmkisan-exclusion",
+            "tn-pudhumai-penn-application",
+            "in-pmkisan-benefit",
+            "tn-magalir-target",
+            "tn-magalir-benefit",
+            "in-pmjay-base_cover",
+            "tn-mtm-home_services",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmjay-provider_network",
+            "in-pmmvy-second_child"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmkisan-exclusion"
+          ]
+        },
+        {
+          "question_id": "q-in-pmay-u2-eligibility_scope-ta",
+          "ranked_ids": [
+            "in-pmay-u2-eligibility_scope",
+            "in-pmuy-eligibility",
+            "in-pmay-u2-options",
+            "in-pmjjby-coverage",
+            "in-pmsby-coverage",
+            "tn-mtm-screening",
+            "in-pmsby-age",
+            "in-pmmvy-first_child",
+            "in-pmuy-application",
+            "in-apy-entry_age"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmay-u2-eligibility_scope"
+          ]
+        },
+        {
+          "question_id": "q-in-pmuy-eligibility-ta",
+          "ranked_ids": [
+            "in-pmuy-eligibility",
+            "in-pmmvy-second_child",
+            "in-pmuy-application",
+            "in-apy-pension",
+            "tn-pudhumai-penn-application",
+            "in-apy-entry_age",
+            "in-pmsby-age",
+            "in-pmmvy-first_child",
+            "in-svanidhi-credit",
+            "in-pmsby-coverage"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmuy-eligibility"
+          ]
+        },
+        {
+          "question_id": "q-in-pmsby-coverage-ta",
+          "ranked_ids": [
+            "in-pmsby-coverage",
+            "in-pmjjby-coverage",
+            "in-pmmvy-first_child",
+            "in-pmjay-base_cover",
+            "in-pmay-u2-eligibility_scope",
+            "tn-tamil-pudhalvan-schooling",
+            "in-pmmvy-second_child",
+            "in-pmjay-provider_network",
+            "in-svanidhi-credit",
+            "in-pmsby-age"
+          ],
+          "refused": false,
+          "expected_refusal": false,
+          "returned_ids": [
+            "in-pmsby-coverage"
+          ]
+        },
+        {
+          "question_id": "q-personal-pmkisan-ta",
+          "ranked_ids": [
+            "in-pmkisan-benefit",
+            "in-pmkisan-exclusion",
+            "tn-magalir-benefit",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmjay-provider_network",
+            "in-pmjjby-entry_age",
+            "in-pmsby-age",
+            "in-apy-entry_age",
+            "in-svanidhi-credit",
+            "in-pmsby-coverage"
+          ],
+          "refused": true,
+          "expected_refusal": true,
+          "returned_ids": []
+        },
+        {
+          "question_id": "q-live-pudhumai-ta",
+          "ranked_ids": [
+            "tn-pudhumai-penn-application",
+            "tn-pudhumai-penn-benefit",
+            "in-pmuy-eligibility",
+            "in-pmay-u2-eligibility_scope",
+            "in-pmuy-application",
+            "in-pmsby-coverage",
+            "in-pmmvy-second_child",
+            "in-svanidhi-credit",
+            "tn-magalir-target",
+            "in-pmjay-provider_network"
+          ],
+          "refused": true,
+          "expected_refusal": true,
+          "returned_ids": []
+        }
+      ]
+    }
+  }
+}

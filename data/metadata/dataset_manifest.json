@@ -1,0 +1,39 @@
+{
+  "version": "0.2.0",
+  "corpus": {
+    "schemes": 15,
+    "sources": 15,
+    "evidence_sections": 30,
+    "scopes": {
+      "state": 5,
+      "central": 10
+    },
+    "content_type": "curated_official_source_summaries",
+    "translations": "project_translations_not_official"
+  },
+  "benchmark": {
+    "questions": 50,
+    "pairs": 25,
+    "answerable": 40,
+    "refusal": 10,
+    "languages": {
+      "en": 25,
+      "ta": 25
+    },
+    "splits": {
+      "dev": 20,
+      "test": 30
+    }
+  },
+  "sha256": {
+    "data/metadata/sources.json": "79688b1be6cc65eb12f2783f75f40789e69b0b444933bec5229d147b4b7c372f",
+    "data/metadata/schemes.json": "0ed8a8363c28a53aef2825ace60abc9acadf316aa47f387c55f9a0203afc1f48",
+    "data/processed/evidence.json": "1be4cb4637517f20429d14b21d13ed3cb90e679a278fc3f718484d5fe7273a63",
+    "data/processed/corpus_en.jsonl": "bff60d9428ab38a174ac9993624ad6619073cf74dacd627d76d240357e928022",
+    "data/processed/corpus_ta.jsonl": "52b3cd21aef3dca656099347fb81a6953c833012e2ec29e77cb141f59a0c7de4",
+    "evaluation/dataset/questions.jsonl": "3e0040855c2dcf00eeab2c8e2605050caf207fadc761940bd9d55d5dbf4388b1",
+    "evaluation/dataset/dev.jsonl": "4b64983783058978fd4c87344366d65e8b5679d4178414207c2d35cde6a1fd3a",
+    "evaluation/dataset/test.jsonl": "b24457e4503d8d14d5161abc1b1f8c3b1bf7bc5563f2984a02324e714129b34f",
+    "evaluation/dataset/questions.csv": "313acb71bce3e59d7495fe17a54f973e1ba667f802ed41345883d0fb2ead085a"
+  }
+}

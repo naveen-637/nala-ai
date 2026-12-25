@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Nala AI | Government scheme assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="identity"><span class="mark" aria-hidden="true">ந</span><div><strong>Nala AI</strong><small>நல AI</small></div></div>
+  <div class="status"><span class="dot"></span><span id="connection">Checking local server…</span></div>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow" id="stage">LOCAL DEVELOPMENT · PHASE 10</p>
+    <h1 id="heading">Government scheme information, in your language.</h1>
+    <p id="subtitle">A bilingual assistant for exploring welfare schemes in Tamil Nadu and across India.</p>
+  </section>
+  <section class="panel" aria-labelledby="chat-title">
+    <div class="panel-head">
+      <h2 id="chat-title">Ask the assistant</h2>
+      <label class="language"><span id="language-label">Response language</span>
+        <select id="language"><option value="auto">Auto / தானாக</option><option value="en">English</option><option value="ta">தமிழ்</option></select>
+      </label>
+    </div>
+    <div class="notice" id="notice">Offline by default. Select online mode only after confirming your free project.</div>
+    <div id="messages" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"><p class="empty" id="empty">Try sending a question to test the local API.</p></div>
+    <form id="chat">
+      <label class="online-choice"><input type="checkbox" id="use-online" disabled> <span id="online-label">Use Gemini for this question (sends question and public evidence to Google)</span></label>
+      <p id="online-status" class="source-date">Checking online availability…</p>
+      <details class="eligibility-box" id="eligibility-details">
+        <summary id="eligibility-summary">Optional eligibility check (non-sensitive details only; no IDs or account numbers)</summary>
+        <div class="eligibility-grid">
+          <label>Age <input type="number" id="prof-age" min="0" max="120" placeholder="e.g. 22"></label>
+          <label>Gender
+            <select id="prof-gender">
+              <option value="">Unspecified</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="prof-student"> Higher education student</label>
+          <label><input type="checkbox" id="prof-farmer"> Landholding farmer</label>
+          <label><input type="checkbox" id="prof-taxpayer"> Income taxpayer</label>
+          <label><input type="checkbox" id="prof-account"> Active bank / post account</label>
+        </div>
+      </details>
+      <label for="question" id="question-label">Your question</label>
+      <textarea id="question" rows="3" maxlength="1000" required placeholder="Example: What scholarships are available for students?"></textarea>
+      <div class="form-footer"><span id="count">0 / 1000</span><button type="submit" id="send">Send question <span aria-hidden="true">↗</span></button></div>
+      <p id="error" role="alert"></p>
+    </form>
+  </section>
+  <section class="panel explorer" aria-labelledby="explorer-title">
+    <div class="panel-head"><h2 id="explorer-title">Scheme dataset</h2><span id="scheme-count" aria-live="polite"></span></div>
+    <p id="explorer-note">Curated summaries, not full eligibility rules. Open each record to see evidence and official sources.</p>
+    <div id="scheme-list"></div>
+  </section>
+  <footer><span id="disclaimer">Independent development project. Not an official government service. Do not enter sensitive personal information.</span><a href="/docs" target="_blank" rel="noopener">API docs ↗</a></footer>
+</main>
+</body>
+</html>

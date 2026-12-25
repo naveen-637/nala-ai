@@ -1,0 +1,58 @@
+{
+  "tn-pudhumai-penn": {
+    "scheme_id": "tn-pudhumai-penn",
+    "evidence_ids": [
+      "tn-pudhumai-penn-benefit",
+      "tn-pudhumai-penn-application"
+    ],
+    "requires_gender": "female",
+    "requires_higher_education_student": true,
+    "official_verification_note": "Eligibility and UMIS portal verification depend on official Tamil Nadu scheme rules."
+  },
+  "in-pmkisan": {
+    "scheme_id": "in-pmkisan",
+    "evidence_ids": [
+      "in-pmkisan-benefit",
+      "in-pmkisan-exclusion"
+    ],
+    "requires_landholding_farmer": true,
+    "excludes_income_taxpayer": true,
+    "excludes_institutional_landholder": true,
+    "official_verification_note": "Land ownership records and exclusion checks require official verification."
+  },
+  "in-pmsby": {
+    "scheme_id": "in-pmsby",
+    "evidence_ids": [
+      "in-pmsby-coverage",
+      "in-pmsby-age"
+    ],
+    "min_age": 18,
+    "max_age": 70,
+    "requires_bank_or_post_account": true,
+    "official_verification_note": "Age, account participation, and policy terms require official verification."
+  },
+  "tn-tamil-pudhalvan": {
+    "scheme_id": "tn-tamil-pudhalvan",
+    "evidence_ids": [
+      "tn-tamil-pudhalvan-benefit",
+      "tn-tamil-pudhalvan-schooling"
+    ],
+    "official_verification_note": "Documented evidence is partial for tn-tamil-pudhalvan; verify full criteria through official scheme sources."
+  },
+  "tn-magalir": {
+    "scheme_id": "tn-magalir",
+    "evidence_ids": [
+      "tn-magalir-benefit",
+      "tn-magalir-target"
+    ],
+    "official_verification_note": "Documented evidence is partial for tn-magalir; verify full criteria through official scheme sources."
+  },
+  "in-pmjjby": {
+    "scheme_id": "in-pmjjby",
+    "evidence_ids": [
+      "in-pmjjby-coverage",
+      "in-pmjjby-entry_age"
+    ],
+    "official_verification_note": "Documented evidence is partial for in-pmjjby; verify full criteria through official scheme sources."
+  }
+}
